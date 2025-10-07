@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>DOM and jQuery Demo</title>
+  <style>
+    #text {
+      color: blue;
+      position: relative;
+      margin: 20px 0;
+    }
+    #img {
+      width: 200px;
+      display: block;
+      margin-bottom: 10px;
+    }
+    button {
+      margin: 5px 0;
+    }
+  </style>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+
+  <h2 id="header">DOM Manipulation Example</h2>
+
+  <p id="text" class="para">This is a sample paragraph.</p>
+  <p class="para">Another paragraph.</p>
+
+  <img id="img" src="https://via.placeholder.com/200" alt="Sample Image" />
+
+  <button id="changeTextBtn">Change Text Color and Content</button>
+  <button id="changeImgBtn">Change Image Source</button>
+  <button id="addTextNodeBtn">Add Text Node</button>
+  <button id="deleteNodeBtn">Delete Paragraph</button>
+
+  <br />
+
+  <button id="jqueryBtn">Change Button Text with jQuery</button>
+
+  <form id="sampleForm">
+    <label for="fname">First Name: </label>
+    <input type="text" id="fname" name="fname" /><br /><br />
+    <input type="submit" value="Submit Form" />
+  </form>
+
+  <script>
+    // Vanilla JS
+
+    // Change text color and innerHTML
+    document.getElementById('changeTextBtn').onclick = function () {
+      const p = document.getElementById('text');
+      p.style.color = 'red';
+      p.innerHTML = 'Text has been changed!';
+      p.style.position = 'relative';
+      p.style.left = '20px';
+    };
+
+    // Change image source
+    document.getElementById('changeImgBtn').onclick = function () {
+      const img = document.getElementById('img');
+      img.src = 'https://via.placeholder.com/200/ff0000/ffffff?text=New+Image';
+    };
+
+    // Add a text node
+    document.getElementById('addTextNodeBtn').onclick = function () {
+      const p = document.querySelector('.para');
+      const newText = document.createTextNode(' This text node was added dynamically.');
+      p.appendChild(newText);
+    };
+
+    // Delete a node
+    document.getElementById('deleteNodeBtn').onclick = function () {
+      const p = document.querySelector('.para');
+      if (p) {
+        p.parentNode.removeChild(p);
+      }
+    };
+
+    // Access elements by tag name and class name example
+    const paras = document.getElementsByTagName('p');
+    const paraClass = document.getElementsByClassName('para');
+    console.log('All paragraphs:', paras);
+    console.log('Paragraphs with class "para":', paraClass);
+
+    // jQuery operations
+    $(document).ready(function () {
+      // Change button text using jQuery
+      $('#jqueryBtn').click(function () {
+        $(this).text('Button Text Changed!');
+      });
+
+      // Set background image using jQuery CSS property
+      $('#jqueryBtn').css('background-image', 'url(https://via.placeholder.com/100x50)');
+
+      // Access HTML form data using jQuery
+      $('#sampleForm').submit(function (e) {
+        e.preventDefault();
+        const fname = $('#fname').val();
+        alert('Form Submitted! First Name: ' + fname);
+      });
+
+      // Add attribute using jQuery
+      $('#jqueryBtn').attr('title', 'This is a jQuery button');
+    });
+  </script>
+
+</body>
+</html>
